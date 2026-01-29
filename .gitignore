@@ -5,10 +5,12 @@ node_modules/
 dist/
 build/
 
-# Environment files
+# Environment files (never commit real keys)
 .env
 .env.local
 .env.*.local
+**/.env
+backend/.env
 
 # IDE
 .idea/
