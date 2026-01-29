@@ -1,0 +1,553 @@
+openapi: 3.0.3
+info:
+  title: Success Stories Agent API
+  description: API for collecting and managing developer success stories through conversational interviews
+  version: 1.0.0
+  contact:
+    name: API Support
+servers:
+  - url: http://localhost:3001
+    description: Local development server
+
+tags:
+  - name: Conversations
+    description: Interview session management
+  - name: Stories
+    description: Completed success stories
+  - name: Health
+    description: Health check endpoints
+
+paths:
+  /api/conversations:
+    post:
+      tags: [Conversations]
+      summary: Start a new interview session
+      description: Creates a new conversation session to collect a success story
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartSessionRequest'
+      responses:
+        '201':
+          description: Session created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartSessionResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+
+  /api/conversations/{id}:
+    get:
+      tags: [Conversations]
+      summary: Get session details
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Session details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/conversations/{id}/messages:
+    post:
+      tags: [Conversations]
+      summary: Send a message in the conversation
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+      responses:
+        '200':
+          description: Message processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendMessageResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/conversations/{id}/complete:
+    post:
+      tags: [Conversations]
+      summary: Complete the session and save the story
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [approved]
+              properties:
+                approved:
+                  type: boolean
+                  description: Whether the user approves the summary
+      responses:
+        '200':
+          description: Story saved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  storyId:
+                    type: string
+                  message:
+                    type: string
+
+  /api/conversations/{id}/changes:
+    post:
+      tags: [Conversations]
+      summary: Request changes to the summary
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [feedback]
+              properties:
+                feedback:
+                  type: string
+                  description: What the user wants changed
+      responses:
+        '200':
+          description: Changes processed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendMessageResponse'
+
+  /api/conversations/{id}/history:
+    get:
+      tags: [Conversations]
+      summary: Get conversation history
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Message history
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  messages:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Message'
+
+  /api/stories:
+    get:
+      tags: [Stories]
+      summary: List all stories
+      parameters:
+        - name: contributorName
+          in: query
+          schema:
+            type: string
+        - name: team
+          in: query
+          schema:
+            type: string
+        - name: tags
+          in: query
+          schema:
+            type: string
+          description: Comma-separated list of tags
+        - name: searchTerm
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of stories
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryListResponse'
+
+  /api/stories/{id}:
+    get:
+      tags: [Stories]
+      summary: Get a single story
+      parameters:
+        - $ref: '#/components/parameters/StoryId'
+      responses:
+        '200':
+          description: Story details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Story'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    patch:
+      tags: [Stories]
+      summary: Update a story
+      parameters:
+        - $ref: '#/components/parameters/StoryId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateStoryRequest'
+      responses:
+        '200':
+          description: Updated story
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Story'
+    
+    delete:
+      tags: [Stories]
+      summary: Delete a story
+      parameters:
+        - $ref: '#/components/parameters/StoryId'
+      responses:
+        '204':
+          description: Story deleted
+
+  /api/stories/{id}/export:
+    get:
+      tags: [Stories]
+      summary: Export a story
+      parameters:
+        - $ref: '#/components/parameters/StoryId'
+        - name: format
+          in: query
+          schema:
+            type: string
+            enum: [markdown, json, html, slack]
+            default: markdown
+        - name: includeMetadata
+          in: query
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Exported story
+
+  /health:
+    get:
+      tags: [Health]
+      summary: Basic health check
+      responses:
+        '200':
+          description: Service is healthy
+
+  /health/detailed:
+    get:
+      tags: [Health]
+      summary: Detailed health check with service status
+      responses:
+        '200':
+          description: Health status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+
+components:
+  parameters:
+    SessionId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Session ID
+    
+    StoryId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Story ID
+
+  schemas:
+    StartSessionRequest:
+      type: object
+      required: [contributor]
+      properties:
+        contributor:
+          type: object
+          required: [name]
+          properties:
+            name:
+              type: string
+            email:
+              type: string
+              format: email
+            team:
+              type: string
+            role:
+              type: string
+        options:
+          type: object
+          properties:
+            customGreeting:
+              type: string
+            skipGreeting:
+              type: boolean
+
+    StartSessionResponse:
+      type: object
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+        greeting:
+          $ref: '#/components/schemas/Message'
+        currentPhase:
+          $ref: '#/components/schemas/StoryPhase'
+        progress:
+          type: integer
+          minimum: 0
+          maximum: 100
+
+    SendMessageRequest:
+      type: object
+      required: [content]
+      properties:
+        content:
+          type: string
+        isVoiceTranscription:
+          type: boolean
+
+    SendMessageResponse:
+      type: object
+      properties:
+        message:
+          $ref: '#/components/schemas/Message'
+        currentPhase:
+          $ref: '#/components/schemas/StoryPhase'
+        isComplete:
+          type: boolean
+        progress:
+          type: integer
+        suggestedActions:
+          type: array
+          items:
+            type: string
+
+    SessionResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        contributor:
+          $ref: '#/components/schemas/Contributor'
+        currentPhase:
+          $ref: '#/components/schemas/StoryPhase'
+        progress:
+          type: integer
+        isActive:
+          type: boolean
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+        extractedData:
+          type: object
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Message:
+      type: object
+      properties:
+        id:
+          type: string
+        role:
+          type: string
+          enum: [user, assistant, system]
+        content:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+
+    StoryPhase:
+      type: string
+      enum:
+        - GREETING
+        - PROBLEM_DISCOVERY
+        - SOLUTION_DISCOVERY
+        - BARRIERS_DISCOVERY
+        - RESOLUTION_METRICS
+        - SUMMARY
+        - REFINEMENT
+        - COMPLETED
+
+    Contributor:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        team:
+          type: string
+        role:
+          type: string
+
+    Story:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        contributor:
+          $ref: '#/components/schemas/Contributor'
+        problem:
+          $ref: '#/components/schemas/StorySection'
+        solution:
+          $ref: '#/components/schemas/StorySection'
+        barriers:
+          $ref: '#/components/schemas/StorySection'
+        resolution:
+          $ref: '#/components/schemas/StorySection'
+        metrics:
+          type: array
+          items:
+            $ref: '#/components/schemas/SuccessMetric'
+        takeaways:
+          type: array
+          items:
+            type: string
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    StorySection:
+      type: object
+      properties:
+        summary:
+          type: string
+        details:
+          type: string
+
+    SuccessMetric:
+      type: object
+      properties:
+        type:
+          type: string
+        description:
+          type: string
+        value:
+          type: string
+        unit:
+          type: string
+
+    StoryListResponse:
+      type: object
+      properties:
+        stories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Story'
+        total:
+          type: integer
+        limit:
+          type: integer
+        offset:
+          type: integer
+
+    UpdateStoryRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        takeaways:
+          type: array
+          items:
+            type: string
+
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [healthy, degraded, unhealthy]
+        timestamp:
+          type: string
+          format: date-time
+        version:
+          type: string
+        services:
+          type: object
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object
+
+  responses:
+    ValidationError:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

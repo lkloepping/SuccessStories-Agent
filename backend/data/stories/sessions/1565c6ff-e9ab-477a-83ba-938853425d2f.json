@@ -1,0 +1,148 @@
+{
+  "id": "1565c6ff-e9ab-477a-83ba-938853425d2f",
+  "contributor": {
+    "name": "Lindsay",
+    "email": "lindsay@kloepping.com",
+    "team": "Test"
+  },
+  "currentPhase": "RESOLUTION_METRICS",
+  "followUpCount": 0,
+  "messages": [
+    {
+      "id": "b45207e6-9edb-4e90-93d7-cacd9a4b19b3",
+      "role": "assistant",
+      "content": "Hi! I'm here to help capture your success story. This will only take a few minutes, and you can speak naturally or type - whatever's easier. Let's start with a quick introduction. What project or initiative would you like to tell me about today?",
+      "timestamp": "2026-01-22T23:00:12.932Z",
+      "metadata": {
+        "phase": "GREETING"
+      }
+    },
+    {
+      "id": "b2ef0986-1177-470f-bac8-ca2593db8851",
+      "role": "user",
+      "content": "I want to tell you about Sun grow and what we've been doing there",
+      "timestamp": "2026-01-22T23:01:06.081Z",
+      "metadata": {
+        "isVoiceTranscription": true,
+        "phase": "PROBLEM_DISCOVERY"
+      }
+    },
+    {
+      "id": "28f1d14a-dc9c-480a-ac7e-bce245350798",
+      "role": "assistant",
+      "content": "That sounds great! Can you share more about the specific problem or challenge you were facing with Sun grow? What was the situation like before you started addressing it?",
+      "timestamp": "2026-01-22T23:01:09.307Z",
+      "metadata": {
+        "phase": "PROBLEM_DISCOVERY"
+      }
+    },
+    {
+      "id": "c1964f08-edb3-4072-9887-2a52d6a345d0",
+      "role": "user",
+      "content": "then go ahead and issue with their inventory management system  they  use spreadsheets and  other manual ways to track their inventory across the United States  and the firmware that's attached to that inventory and so they lack a central view of everything that they needed to keep track of which is a huge security issue",
+      "timestamp": "2026-01-22T23:02:34.896Z",
+      "metadata": {
+        "isVoiceTranscription": false,
+        "phase": "PROBLEM_DISCOVERY"
+      }
+    },
+    {
+      "id": "404021a7-06ba-44a3-a83e-1e63f9bcebf9",
+      "role": "assistant",
+      "content": "It sounds like managing inventory across multiple locations with spreadsheets and manual processes was quite a challenge, especially concerning the security aspect of not having a central view. Walk me through the solution you implemented. What approach did you take?",
+      "timestamp": "2026-01-22T23:02:37.236Z",
+      "metadata": {
+        "phase": "SOLUTION_DISCOVERY"
+      }
+    },
+    {
+      "id": "e6398ebb-279a-47fe-81fa-63dbf97af50a",
+      "role": "user",
+      "content": "so we're still working on a solution for them but we were able to quickly prototype using figma make a new inventory dashboard for them as well as the data model behind it to help them understand what this might look like in production  so  we were able to take the prototype to their board to get approval for the work that we were supposed to do for them  and because of that and the level of collaboration that we have shown since they wanted us to work",
+      "timestamp": "2026-01-22T23:05:21.461Z",
+      "metadata": {
+        "isVoiceTranscription": false,
+        "phase": "SOLUTION_DISCOVERY"
+      }
+    },
+    {
+      "id": "91beeff4-5eaa-4425-87e2-c3ef239bc0ed",
+      "role": "assistant",
+      "content": "It's exciting to hear about the rapid prototyping with Figma and how it not only provided a clear vision for the new inventory dashboard but also successfully garnered board approval for the project. It sounds like collaboration played a key role in this phase. What obstacles or challenges did you encounter while working on this prototype and getting to this stage? How did you overcome them?",
+      "timestamp": "2026-01-22T23:05:24.666Z",
+      "metadata": {
+        "phase": "BARRIERS_DISCOVERY"
+      }
+    },
+    {
+      "id": "5a85ae4a-9a69-4479-bf88-0bd16986ff1b",
+      "role": "user",
+      "content": "well there's a huge political battle internally so while it wasn't our challenge to overcome we did have to work in a way that provided the client with enough information to help go fight that battle internally  we are also using a new to us methodology that isn't fully fleshed daughter to find nor did it have a adequate commercial model  established for it so we had to accommodate new commercial models  and client politics",
+      "timestamp": "2026-01-22T23:06:44.118Z",
+      "metadata": {
+        "isVoiceTranscription": false,
+        "phase": "BARRIERS_DISCOVERY"
+      }
+    },
+    {
+      "id": "25fa5715-da75-41ca-aa6b-178d6fb16e86",
+      "role": "assistant",
+      "content": "Navigating internal politics and adapting to a new methodology without a fully defined commercial model definitely sound like significant hurdles. It's impressive how you managed to provide the client with the necessary information to tackle their internal challenges while also accommodating new commercial models. What did you learn from overcoming these challenges, especially in terms of handling client politics and adapting methodologies?",
+      "timestamp": "2026-01-22T23:06:46.293Z",
+      "metadata": {
+        "phase": "BARRIERS_DISCOVERY"
+      }
+    },
+    {
+      "id": "47510cca-57e3-4425-8cb5-ff50d0289e4a",
+      "role": "user",
+      "content": "That's all I have to share. Can you summarize what we discussed?",
+      "timestamp": "2026-01-22T23:10:53.228Z",
+      "metadata": {
+        "isVoiceTranscription": false,
+        "phase": "BARRIERS_DISCOVERY"
+      }
+    },
+    {
+      "id": "4e0b502b-ccdd-4d30-9d56-2db40d3e9e54",
+      "role": "assistant",
+      "content": "Absolutely, Lindsay. Our discussion covered your team's efforts with Sun grow, focusing on addressing their inventory management system's challenges. Initially, they faced issues with using spreadsheets and manual processes across multiple locations in the U.S., lacking a centralized view and posing a significant security risk. Your solution involved developing a quick prototype using Figma to create a new inventory dashboard and data model, which helped visualize the potential solution and secured approval from their board. However, you encountered significant internal political challenges within the client's organization and the need to adapt to a new methodology without a fully fleshed-out commercial model. Despite these barriers, you provided the client with sufficient information to navigate their internal politics and began adjusting to new commercial models to move forward.\n\nIt's impressive how you navigated those challenges. Let's capture the results.",
+      "timestamp": "2026-01-22T23:10:57.635Z",
+      "metadata": {
+        "phase": "BARRIERS_DISCOVERY"
+      }
+    },
+    {
+      "id": "85ae89df-fe8b-4bd8-959e-8428e64ecb10",
+      "role": "user",
+      "content": "That's all I have to share. Can you summarize what we discussed?",
+      "timestamp": "2026-01-22T23:16:11.842Z",
+      "metadata": {
+        "isVoiceTranscription": false,
+        "phase": "BARRIERS_DISCOVERY"
+      }
+    },
+    {
+      "id": "f759cfec-f048-4094-bbb6-9bca36684158",
+      "role": "assistant",
+      "content": "Those are great outcomes! Let me put together a summary of your story.",
+      "timestamp": "2026-01-22T23:16:13.082Z",
+      "metadata": {
+        "phase": "RESOLUTION_METRICS"
+      }
+    }
+  ],
+  "extractedData": {
+    "problem": "then go ahead and issue with their inventory management system  they  use spreadsheets and  other manual ways to track their inventory across the United States  and the firmware that's attached to that inventory and so they lack a central view of everything that they needed to keep track of which is a huge security issue",
+    "solution": "so we're still working on a solution for them but we were able to quickly prototype using figma make a new inventory dashboard for them as well as the data model behind it to help them understand what this might look like in production  so  we were able to take the prototype to their board to get approval for the work that we were supposed to do for them  and because of that and the level of collaboration that we have shown since they wanted us to work",
+    "solutionDetails": "so we're still working on a solution for them but we were able to quickly prototype using figma make a new inventory dashboard for them as well as the data model behind it to help them understand what this might look like in production  so  we were able to take the prototype to their board to get approval for the work that we were supposed to do for them  and because of that and the level of collaboration that we have shown since they wanted us to work",
+    "barriers": [
+      "well there's a huge political battle internally so while it wasn't our challenge to overcome we did have to work in a way that provided the client with enough information to help go fight that battle internally  we are also using a new to us methodology that isn't fully fleshed daughter to find nor did it have a adequate commercial model  established for it so we had to accommodate new commercial models  and client politics",
+      "That's all I have to share. Can you summarize what we discussed?",
+      "That's all I have to share. Can you summarize what we discussed?"
+    ]
+  },
+  "createdAt": "2026-01-22T23:00:12.932Z",
+  "updatedAt": "2026-01-22T23:16:13.082Z",
+  "isActive": true
+}
